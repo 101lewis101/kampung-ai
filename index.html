@@ -45,7 +45,7 @@ button,input,textarea{font:inherit;color:inherit}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;position:relative;aspect-ratio:1080/1350;overflow:hidden}
-.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:520px;margin:16px auto 0;padding:0 16px}
 .count{font-family:"Caveat Brush",cursive;font-size:24px}
 .dots{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;margin:10px 0 0}
@@ -155,7 +155,7 @@ button,input,textarea{font:inherit;color:inherit}
 const pages=["If AI lived in your kampung, what would it look like?","AI, just a regular kampung friend","AI as a little bird that sees everything","AI as a happy little poop","AI as the old TV in the living room","The neighbour with “all answers”","AI as the auntie who knows everyone","AI as the strong uncle with big hands","AI as the one who’s always listening","Thank you. Which one is your neighbour?"];
 const track=document.getElementById('track'),dots=document.getElementById('dots'),count=document.getElementById('count'),cap=document.getElementById('cap'),prev=document.getElementById('prev'),next=document.getElementById('next');
 const pad2=n=>String(n).padStart(2,'0');
-track.innerHTML=pages.map((t,i)=>`<div class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} of 10"><video src="page${pad2(i+1)}.mp4" poster="poster${pad2(i+1)}.jpg" muted loop playsinline preload="${i<2?'auto':'metadata'}"></video></div>`).join('');
+track.innerHTML=pages.map((t,i)=>`<div class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} of 10"><img src="poster${pad2(i+1)}.jpg" alt="" loading="${i<2?'eager':'lazy'}"><video src="page${pad2(i+1)}.mp4" poster="poster${pad2(i+1)}.jpg" muted loop playsinline preload="${i<2?'auto':'metadata'}"></video></div>`).join('');
 dots.innerHTML=pages.map((t,i)=>`<button type="button" aria-label="Go to page ${i+1}"></button>`).join('');
 const slides=[...track.children],vids=slides.map(s=>s.querySelector('video')),dotBtns=[...dots.children];
 vids.forEach((v,i)=>v.setAttribute('aria-label',pages[i]));
